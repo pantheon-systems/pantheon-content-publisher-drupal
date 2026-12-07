@@ -7,6 +7,7 @@
 
 declare(strict_types=1);
 
+use Drupal\Core\Cache\CacheableMetadata;
 use Drupal\Core\Entity\EntityInterface;
 use Drupal\Core\Form\FormStateInterface;
 use Drupal\Core\Render\Element;
@@ -79,7 +80,7 @@ function template_preprocess_pantheon_progress(array &$variables): void {
 /**
  * Implements hook_entity_operation_alter().
  */
-function pantheon_content_publisher_entity_operation_alter(array &$operations, EntityInterface $entity) {
+function pantheon_content_publisher_entity_operation_alter(array &$operations, EntityInterface $entity, ?CacheableMetadata $cacheability = NULL) {
   $entityTypeId = $entity->getEntityTypeId();
   if ($entityTypeId === 'pantheon_smart_component') {
     unset($operations['manage-form-display']);
