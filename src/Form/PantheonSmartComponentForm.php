@@ -19,9 +19,11 @@ class PantheonSmartComponentForm extends EntityForm {
   /**
    * Constructs a PantheonSmartComponentForm object.
    */
-  public function __construct(
-    protected ModuleHandlerInterface $moduleHandler,
-  ) {}
+  public function __construct(ModuleHandlerInterface $moduleHandler) {
+    // EntityForm declares $moduleHandler without a type, so a subclass cannot
+    // redeclare it with one. Set it through the parent's setter.
+    $this->setModuleHandler($moduleHandler);
+  }
 
   /**
    * {@inheritdoc}
