@@ -30,6 +30,12 @@ After installing the Content Publisher and Search API Pantheon modules locally w
 
 Bug reports and feature requests should be posted in the Github repository. For code changes, please submit pull requests against the GitHub repository rather than posting pull requests or patches to drupal.org.
 
+### drupal.org mirror
+
+Every branch pushed to GitHub is mirrored to drupal.org by the "Mirror code on D.org" workflow (`.github/workflows/mirror.yml`). It only pushes and never deletes, so a feature branch deleted on GitHub (for example after a merge) stays on drupal.org. Prune those leftovers with [prune-dorg-branches.sh](https://github.com/pantheon-systems/scratchpad/blob/main/pwtyler/site-5788-dorg-mirror-cleanup/prune-dorg-branches.sh): run `prune-dorg-branches.sh pantheon-content-publisher-drupal pantheon_content_publisher` for a dry-run list. Deleting requires drupal.org maintainer access.
+
+If a push is rejected as non-fast-forward, the drupal.org branch has diverged from GitHub (for example after a force push). The mirror will keep failing for that branch until a drupal.org maintainer deletes or resets it.
+
 ## Documentation
 
 Documentation is available at [pcc.pantheon.io/pantheon-content-publisher-for-drupal](https://pcc.pantheon.io/pantheon-content-publisher-for-drupal)
