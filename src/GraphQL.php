@@ -31,6 +31,8 @@ class GraphQL {
    *   The publishing level (PRODUCTION, REALTIME, or DRAFT).
    * @param string|null $versionId
    *   The specific version ID to retrieve (for DRAFT publishing level).
+   * @param string|null $pccGrant
+   *   The short-lived PCC grant token, required for DRAFT and REALTIME.
    *
    * @return array
    *   title, content and metadata of the article.
@@ -112,6 +114,8 @@ class GraphQL {
    *
    * @param \GraphQL\RequestBuilder\Interfaces\TypeInterface $query
    *   The built-up GraphQL query.
+   * @param string|null $pccGrant
+   *   The short-lived PCC grant token; the collection token is used if empty.
    *
    * @return array
    *   The GraphQL response.
