@@ -99,10 +99,11 @@ class GraphQLTest extends UnitTestCase {
       $this->jsonResponse(['data' => ['article' => ['title' => 'RT']]]),
     ]);
 
-    $graphql->getArticle('article-1', 'REALTIME');
+    $graphql->getArticle('article-1', 'REALTIME', NULL, 'grant-abc');
 
     $body = json_decode((string) $this->requestHistory[0]['request']->getBody(), TRUE);
     $this->assertStringContainsString('REALTIME', $body['query']);
+    $this->assertSame('pcc_grant grant-abc', $this->requestHistory[0]['request']->getHeaderLine('PCC-TOKEN'));
   }
 
   /**
@@ -113,10 +114,34 @@ class GraphQLTest extends UnitTestCase {
       $this->jsonResponse(['data' => ['article' => ['title' => 'Draft']]]),
     ]);
 
-    $graphql->getArticle('article-1', 'DRAFT');
+    $graphql->getArticle('article-1', 'DRAFT', NULL, 'grant-abc');
 
     $body = json_decode((string) $this->requestHistory[0]['request']->getBody(), TRUE);
     $this->assertStringContainsString('DRAFT', $body['query']);
+    $this->assertSame('pcc_grant grant-abc', $this->requestHistory[0]['request']->getHeaderLine('PCC-TOKEN'));
+  }
+
+  /**
+   * DRAFT and REALTIME requests must not be sent without a grant token.
+   *
+   * @covers ::getArticle
+   */
+  public function testGetArticleDraftAndRealtimeRequireGrant(): void {
+    $graphql = $this->createGraphQL([]);
+
+    foreach (['DRAFT', 'REALTIME'] as $level) {
+      foreach ([NULL, ''] as $grant) {
+        try {
+          $graphql->getArticle('article-1', $level, NULL, $grant);
+          $this->fail("Expected an exception for $level without a grant token.");
+        }
+        catch (\InvalidArgumentException $e) {
+          $this->assertStringContainsString('pccGrant', $e->getMessage());
+        }
+      }
+    }
+    // The check runs before any request, so nothing was sent.
+    $this->assertEmpty($this->requestHistory);
   }
 
   /**
@@ -127,7 +152,7 @@ class GraphQLTest extends UnitTestCase {
       $this->jsonResponse(['data' => ['article' => ['title' => 'Versioned']]]),
     ]);
 
-    $graphql->getArticle('article-1', 'DRAFT', 'version-abc');
+    $graphql->getArticle('article-1', 'DRAFT', 'version-abc', 'grant-abc');
 
     $body = json_decode((string) $this->requestHistory[0]['request']->getBody(), TRUE);
     $this->assertStringContainsString('DRAFT', $body['query']);
