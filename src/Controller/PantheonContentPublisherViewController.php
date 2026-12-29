@@ -65,6 +65,11 @@ class PantheonContentPublisherViewController extends EntityViewController {
     }
     $page['#cache']['contexts'][] = 'url.query_args:publishingLevel';
     $page['#cache']['contexts'][] = 'url.query_args:versionId';
+    if ($is_preview) {
+      // Previews are authorized per request by PCC, so never cache them.
+      $page['#cache']['max-age'] = 0;
+      \Drupal::service('page_cache_kill_switch')->trigger();
+    }
     return $page;
   }
 
