@@ -19,7 +19,7 @@
         }
          ],
     "require": {
-        "php": ">=8.2",
+        "php": ">=8.3",
         "drupal/search_api": "^1.0",
         "drupal/imagecache_external": "^3.0",
         "dpauli/graphql-request-builder": "^1.0",
